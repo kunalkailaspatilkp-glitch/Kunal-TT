@@ -1,0 +1,304 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-sans)}
+.wrap{padding:1rem 0}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:1.5rem}
+.tab{padding:6px 14px;border-radius:var(--radius);border:0.5px solid var(--border-strong);background:var(--surface-1);color:var(--text-secondary);font-size:13px;cursor:pointer;transition:.15s}
+.tab.active{background:var(--bg-accent);color:var(--text-accent);border-color:var(--border-accent);font-weight:500}
+.page{display:none}.page.active{display:block}
+.day-header{font-size:13px;font-weight:500;color:var(--text-muted);letter-spacing:.04em;text-transform:uppercase;margin-bottom:1rem}
+.timeline{display:flex;flex-direction:column;gap:4px}
+.block{display:grid;grid-template-columns:80px 1fr;gap:10px;align-items:start}
+.time-col{font-size:11px;color:var(--text-muted);padding-top:10px;text-align:right;line-height:1.4}
+.pill{border-radius:8px;padding:8px 12px;font-size:13px;line-height:1.5}
+.pill .label{font-weight:500;font-size:13px}
+.pill .note{font-size:11px;margin-top:2px;opacity:.75}
+.c-sleep{background:#E6F1FB;color:#0C447C;border-left:3px solid #185FA5}
+.c-morning{background:#EAF3DE;color:#27500A;border-left:3px solid #3B6D11}
+.c-class{background:#EEEDFE;color:#3C3489;border-left:3px solid #534AB7}
+.c-study{background:#FAEEDA;color:#633806;border-left:3px solid #854F0B}
+.c-skill{background:#E1F5EE;color:#085041;border-left:3px solid #0F6E56}
+.c-mess{background:#F1EFE8;color:#444441;border-left:3px solid #888780}
+.c-break{background:transparent;color:var(--text-muted);border-left:3px solid var(--border)}
+.c-placement{background:#FAECE7;color:#712B13;border-left:3px solid #993C1D}
+.c-club{background:#FBEAF0;color:#72243E;border-left:3px solid #993556}
+.c-reflect{background:#F1EFE8;color:#27500A;border-left:3px solid #639922}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:1.5rem}
+.leg{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--text-secondary)}
+.leg-dot{width:10px;height:10px;border-radius:2px;flex-shrink:0}
+.section-title{font-size:16px;font-weight:500;color:var(--text-primary);margin:1.5rem 0 .5rem}
+.tip-box{background:var(--surface-1);border:0.5px solid var(--border);border-radius:12px;padding:1rem 1.25rem;margin-bottom:1rem;font-size:13px;color:var(--text-secondary);line-height:1.7}
+.tip-box strong{color:var(--text-primary);font-weight:500}
+.week-note{font-size:12px;color:var(--text-muted);margin-bottom:4px}
+</style>
+
+<div class="wrap">
+<h2 class="sr-only">MBA Placement 7-Day Schedule — IBS Hyderabad</h2>
+
+<div class="tabs">
+  <div class="tab active" onclick="show('overview')">Overview</div>
+  <div class="tab" onclick="show('mon')">Mon</div>
+  <div class="tab" onclick="show('tue')">Tue</div>
+  <div class="tab" onclick="show('wed')">Wed</div>
+  <div class="tab" onclick="show('thu')">Thu</div>
+  <div class="tab" onclick="show('fri')">Fri</div>
+  <div class="tab" onclick="show('sat')">Sat</div>
+  <div class="tab" onclick="show('sun')">Sun</div>
+  <div class="tab" onclick="show('rules')">Rules</div>
+</div>
+
+<div class="legend">
+  <div class="leg"><div class="leg-dot" style="background:#185FA5"></div>Sleep</div>
+  <div class="leg"><div class="leg-dot" style="background:#3B6D11"></div>Morning routine</div>
+  <div class="leg"><div class="leg-dot" style="background:#534AB7"></div>Class</div>
+  <div class="leg"><div class="leg-dot" style="background:#854F0B"></div>Sem revision</div>
+  <div class="leg"><div class="leg-dot" style="background:#0F6E56"></div>Skill / cert</div>
+  <div class="leg"><div class="leg-dot" style="background:#993C1D"></div>Placement prep</div>
+  <div class="leg"><div class="leg-dot" style="background:#993556"></div>Club</div>
+  <div class="leg"><div class="leg-dot" style="background:#888780"></div>Mess / break</div>
+</div>
+
+<!-- OVERVIEW -->
+<div class="page active" id="page-overview">
+  <div class="section-title">7-Day sleep fix strategy</div>
+  <div class="tip-box">
+    <strong>Goal:</strong> Abhi tu 3-4 baje so raha hai. Hume 7 din mein <strong>12 baje</strong> tak laana hai — gradual shift, ek jhatkhe mein nahi.<br><br>
+    <strong>Day 1:</strong> 2:30am sona → <strong>Day 3:</strong> 2am → <strong>Day 5:</strong> 1am → <strong>Day 7:</strong> 12am target<br>
+    <strong>Wake up:</strong> 7am fixed — chahe 2 ghante soye ho. Body reset hogi automatically.
+  </div>
+
+  <div class="section-title">Weekly time audit (productive hours)</div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:1.5rem">
+    <div style="background:var(--surface-1);border-radius:var(--radius);padding:1rem;text-align:center">
+      <div style="font-size:22px;font-weight:500;color:var(--text-primary)">3h</div>
+      <div style="font-size:12px;color:var(--text-muted);margin-top:4px">Placement prep daily</div>
+    </div>
+    <div style="background:var(--surface-1);border-radius:var(--radius);padding:1rem;text-align:center">
+      <div style="font-size:22px;font-weight:500;color:var(--text-primary)">1.5h</div>
+      <div style="font-size:12px;color:var(--text-muted);margin-top:4px">Skill / cert daily</div>
+    </div>
+    <div style="background:var(--surface-1);border-radius:var(--radius);padding:1rem;text-align:center">
+      <div style="font-size:22px;font-weight:500;color:var(--text-primary)">1h</div>
+      <div style="font-size:12px;color:var(--text-muted);margin-top:4px">Sem revision daily</div>
+    </div>
+    <div style="background:var(--surface-1);border-radius:var(--radius);padding:1rem;text-align:center">
+      <div style="font-size:22px;font-weight:500;color:var(--text-primary)">45min</div>
+      <div style="font-size:12px;color:var(--text-muted);margin-top:4px">Running daily</div>
+    </div>
+  </div>
+
+  <div class="section-title">Weekday template (Mon-Fri)</div>
+  <div class="timeline">
+    <div class="block"><div class="time-col">12am–7am</div><div class="pill c-sleep"><div class="label">Sleep (target 7 hrs)</div><div class="note">Gradually shift from 3am → 12am over 7 days</div></div></div>
+    <div class="block"><div class="time-col">7:00–8:00</div><div class="pill c-morning"><div class="label">Wake up + morning routine</div><div class="note">No phone for 30 min — freshen up, light stretching</div></div></div>
+    <div class="block"><div class="time-col">8:00–9:15</div><div class="pill c-mess"><div class="label">Breakfast + walk to class</div><div class="note">Mess breakfast 8-9:45 — eat by 8:45, no rush</div></div></div>
+    <div class="block"><div class="time-col">9:30–1:35</div><div class="pill c-class"><div class="label">Classes (as per TT)</div><div class="note">ETDB / SM / SCM / BPI — attend fully, take notes</div></div></div>
+    <div class="block"><div class="time-col">1:45–2:15</div><div class="pill c-mess"><div class="label">Lunch (mess)</div><div class="note">Eat, decompress, no screens</div></div></div>
+    <div class="block"><div class="time-col">2:15–3:00</div><div class="pill c-study"><div class="label">Sem revision — today's class</div><div class="note">Same day notes pakke karo — 45 min only</div></div></div>
+    <div class="block"><div class="time-col">3:00–3:10</div><div class="pill c-break"><div class="label">Short break</div></div></div>
+    <div class="block"><div class="time-col">3:10–4:25</div><div class="pill c-class"><div class="label">Afternoon class (Wed/Thu/Fri)</div><div class="note">MPB / BDM — or free slot on Mon/Tue</div></div></div>
+    <div class="block"><div class="time-col">4:35–5:50</div><div class="pill c-class"><div class="label">Late class (Mon/Tue — CRL-D)</div><div class="note">Or free study slot on other days</div></div></div>
+    <div class="block"><div class="time-col">5:00–5:45</div><div class="pill c-morning"><div class="label">Running / walk</div><div class="note">Post-class, campus mein — 30-45 min</div></div></div>
+    <div class="block"><div class="time-col">5:45–6:10</div><div class="pill c-mess"><div class="label">Snacks (mess)</div></div></div>
+    <div class="block"><div class="time-col">6:15–7:45</div><div class="pill c-placement"><div class="label">Placement prep block</div><div class="note">Case reading / GD practice / company research</div></div></div>
+    <div class="block"><div class="time-col">7:45–8:00</div><div class="pill c-break"><div class="label">Break</div></div></div>
+    <div class="block"><div class="time-col">8:00–9:15</div><div class="pill c-mess"><div class="label">Dinner (mess)</div></div></div>
+    <div class="block"><div class="time-col">9:15–10:45</div><div class="pill c-skill"><div class="label">Skill / certification block</div><div class="note">Excel / GD skills / online course — 90 min</div></div></div>
+    <div class="block"><div class="time-col">10:45–11:30</div><div class="pill c-reflect"><div class="label">Wind down + daily review</div><div class="note">Kal ka plan likho, phone down, no reels</div></div></div>
+    <div class="block"><div class="time-col">11:30–12am</div><div class="pill c-sleep"><div class="label">Sleep (target)</div></div></div>
+  </div>
+</div>
+
+<!-- MONDAY -->
+<div class="page" id="page-mon">
+  <div class="day-header">Monday</div>
+  <div class="week-note">Classes: ETDB-I (9:30-10:45) · SCM-B (12:20-1:35) · CRL-D (4:35-5:50)</div>
+  <div class="timeline" style="margin-top:1rem">
+    <div class="block"><div class="time-col">12am–7am</div><div class="pill c-sleep"><div class="label">Sleep</div></div></div>
+    <div class="block"><div class="time-col">7:00–8:00</div><div class="pill c-morning"><div class="label">Wake up, freshen up, no phone</div></div></div>
+    <div class="block"><div class="time-col">8:00–9:15</div><div class="pill c-mess"><div class="label">Breakfast + light walk</div></div></div>
+    <div class="block"><div class="time-col">9:30–10:45</div><div class="pill c-class"><div class="label">ETDB-I — Shahbaz Khan (CR-10)</div></div></div>
+    <div class="block"><div class="time-col">10:45–12:20</div><div class="pill c-placement"><div class="label">FREE SLOT → Case study reading</div><div class="note">Placement ke liye 1 case read karo + notes</div></div></div>
+    <div class="block"><div class="time-col">12:20–1:35</div><div class="pill c-class"><div class="label">SCM-B — Sayan Chakraborty (LT-E)</div></div></div>
+    <div class="block"><div class="time-col">1:45–2:15</div><div class="pill c-mess"><div class="label">Lunch</div></div></div>
+    <div class="block"><div class="time-col">2:15–3:10</div><div class="pill c-study"><div class="label">Sem revision — ETDB + SCM notes</div></div></div>
+    <div class="block"><div class="time-col">3:10–4:25</div><div class="pill c-skill"><div class="label">Excel / Data Analysis course</div><div class="note">1 module complete karo</div></div></div>
+    <div class="block"><div class="time-col">4:35–5:50</div><div class="pill c-class"><div class="label">CRL-D — Achyut Holang (CR-11)</div></div></div>
+    <div class="block"><div class="time-col">5:50–6:35</div><div class="pill c-morning"><div class="label">Running / walk (campus)</div></div></div>
+    <div class="block"><div class="time-col">5:00–6:10</div><div class="pill c-mess"><div class="label">Snacks (mess)</div></div></div>
+    <div class="block"><div class="time-col">6:35–8:00</div><div class="pill c-placement"><div class="label">GD prep — topic research + practice</div></div></div>
+    <div class="block"><div class="time-col">8:00–9:15</div><div class="pill c-mess"><div class="label">Dinner</div></div></div>
+    <div class="block"><div class="time-col">9:15–10:45</div><div class="pill c-skill"><div class="label">Communication skill / certification</div></div></div>
+    <div class="block"><div class="time-col">10:45–11:30</div><div class="pill c-reflect"><div class="label">Daily review + kal ka plan</div></div></div>
+  </div>
+</div>
+
+<!-- TUESDAY -->
+<div class="page" id="page-tue">
+  <div class="day-header">Tuesday</div>
+  <div class="week-note">Classes: ETDB-I (9:30-10:45) · SCM-B (12:20-1:35) · CRL-D (4:35-5:50)</div>
+  <div class="timeline" style="margin-top:1rem">
+    <div class="block"><div class="time-col">12am–7am</div><div class="pill c-sleep"><div class="label">Sleep</div></div></div>
+    <div class="block"><div class="time-col">7:00–8:00</div><div class="pill c-morning"><div class="label">Wake up + morning routine</div></div></div>
+    <div class="block"><div class="time-col">8:00–9:15</div><div class="pill c-mess"><div class="label">Breakfast</div></div></div>
+    <div class="block"><div class="time-col">9:30–10:45</div><div class="pill c-class"><div class="label">ETDB-I (CR-10)</div></div></div>
+    <div class="block"><div class="time-col">10:45–12:20</div><div class="pill c-study"><div class="label">Resume + LinkedIn update</div><div class="note">Profile polish, achievements add karo</div></div></div>
+    <div class="block"><div class="time-col">12:20–1:35</div><div class="pill c-class"><div class="label">SCM-B (LT-E)</div></div></div>
+    <div class="block"><div class="time-col">1:45–2:15</div><div class="pill c-mess"><div class="label">Lunch</div></div></div>
+    <div class="block"><div class="time-col">2:15–3:10</div><div class="pill c-study"><div class="label">Sem revision</div></div></div>
+    <div class="block"><div class="time-col">3:10–4:25</div><div class="pill c-placement"><div class="label">Company research — target companies</div><div class="note">Marketing / Ops roles — shortlist 5 companies</div></div></div>
+    <div class="block"><div class="time-col">4:35–5:50</div><div class="pill c-class"><div class="label">CRL-D (CR-11)</div></div></div>
+    <div class="block"><div class="time-col">5:50–6:35</div><div class="pill c-morning"><div class="label">Running</div></div></div>
+    <div class="block"><div class="time-col">6:10–6:35</div><div class="pill c-mess"><div class="label">Snacks</div></div></div>
+    <div class="block"><div class="time-col">6:35–8:00</div><div class="pill c-skill"><div class="label">Excel practice — real datasets</div></div></div>
+    <div class="block"><div class="time-col">8:00–9:15</div><div class="pill c-mess"><div class="label">Dinner</div></div></div>
+    <div class="block"><div class="time-col">9:15–10:45</div><div class="pill c-placement"><div class="label">Mock interview — HR questions</div><div class="note">Record yourself, watch back</div></div></div>
+    <div class="block"><div class="time-col">10:45–11:30</div><div class="pill c-reflect"><div class="label">Wind down + review</div></div></div>
+  </div>
+</div>
+
+<!-- WEDNESDAY -->
+<div class="page" id="page-wed">
+  <div class="day-header">Wednesday — Heaviest day</div>
+  <div class="week-note">Classes: SM-C (9:30-10:45) · BPI-C (10:55-12:10) · BS-H (12:20-1:35) · MPB-A (3:10-4:25)</div>
+  <div class="timeline" style="margin-top:1rem">
+    <div class="block"><div class="time-col">12am–7am</div><div class="pill c-sleep"><div class="label">Sleep — poori neend zaroor</div></div></div>
+    <div class="block"><div class="time-col">7:00–8:00</div><div class="pill c-morning"><div class="label">Wake up + stretch (light day ahead)</div></div></div>
+    <div class="block"><div class="time-col">8:00–9:15</div><div class="pill c-mess"><div class="label">Breakfast — aaram se khao</div></div></div>
+    <div class="block"><div class="time-col">9:30–10:45</div><div class="pill c-class"><div class="label">SM-C — Gaurav (CR-4)</div></div></div>
+    <div class="block"><div class="time-col">10:55–12:10</div><div class="pill c-class"><div class="label">BPI-C — Amrutha (LT-H)</div></div></div>
+    <div class="block"><div class="time-col">12:20–1:35</div><div class="pill c-class"><div class="label">BS-H — Vijay Das (LT-E)</div></div></div>
+    <div class="block"><div class="time-col">1:45–2:15</div><div class="pill c-mess"><div class="label">Lunch — proper break, no studying</div></div></div>
+    <div class="block"><div class="time-col">2:15–3:00</div><div class="pill c-study"><div class="label">Quick notes review — 3 subjects</div><div class="note">15 min per subject max</div></div></div>
+    <div class="block"><div class="time-col">3:10–4:25</div><div class="pill c-class"><div class="label">MPB-A — Shailendra (CR-3)</div></div></div>
+    <div class="block"><div class="time-col">4:25–5:10</div><div class="pill c-morning"><div class="label">Running / walk — must do today</div><div class="note">Mental reset after heavy class day</div></div></div>
+    <div class="block"><div class="time-col">5:10–6:10</div><div class="pill c-mess"><div class="label">Snacks + rest</div></div></div>
+    <div class="block"><div class="time-col">6:10–7:30</div><div class="pill c-placement"><div class="label">Case study — 1 full case solve karo</div></div></div>
+    <div class="block"><div class="time-col">8:00–9:15</div><div class="pill c-mess"><div class="label">Dinner</div></div></div>
+    <div class="block"><div class="time-col">9:15–10:30</div><div class="pill c-skill"><div class="label">Certification — 1 module</div></div></div>
+    <div class="block"><div class="time-col">10:30–11:30</div><div class="pill c-reflect"><div class="label">Wind down — early sleep tonight</div></div></div>
+  </div>
+</div>
+
+<!-- THURSDAY -->
+<div class="page" id="page-thu">
+  <div class="day-header">Thursday</div>
+  <div class="week-note">Classes: SM-C (9:30-10:45) · BS-H (12:20-1:35) · BDM-C (3:10-4:25)</div>
+  <div class="timeline" style="margin-top:1rem">
+    <div class="block"><div class="time-col">12am–7am</div><div class="pill c-sleep"><div class="label">Sleep</div></div></div>
+    <div class="block"><div class="time-col">7:00–8:00</div><div class="pill c-morning"><div class="label">Morning routine</div></div></div>
+    <div class="block"><div class="time-col">8:00–9:15</div><div class="pill c-mess"><div class="label">Breakfast</div></div></div>
+    <div class="block"><div class="time-col">9:30–10:45</div><div class="pill c-class"><div class="label">SM-C (CR-4)</div></div></div>
+    <div class="block"><div class="time-col">10:45–12:20</div><div class="pill c-skill"><div class="label">Excel / Data Analysis deep work</div><div class="note">Best focused slot — use it fully</div></div></div>
+    <div class="block"><div class="time-col">12:20–1:35</div><div class="pill c-class"><div class="label">BS-H (LT-E)</div></div></div>
+    <div class="block"><div class="time-col">1:45–2:15</div><div class="pill c-mess"><div class="label">Lunch</div></div></div>
+    <div class="block"><div class="time-col">2:15–3:00</div><div class="pill c-placement"><div class="label">GD topic prep — current affairs</div></div></div>
+    <div class="block"><div class="time-col">3:10–4:25</div><div class="pill c-class"><div class="label">BDM-C — Nandalini Paruthi (LT-J)</div></div></div>
+    <div class="block"><div class="time-col">4:25–5:10</div><div class="pill c-morning"><div class="label">Running</div></div></div>
+    <div class="block"><div class="time-col">5:10–6:10</div><div class="pill c-mess"><div class="label">Snacks</div></div></div>
+    <div class="block"><div class="time-col">6:10–8:00</div><div class="pill c-placement"><div class="label">Placement prep — mock GD / PI</div><div class="note">Batchmates ke saath practice karo</div></div></div>
+    <div class="block"><div class="time-col">8:00–9:15</div><div class="pill c-mess"><div class="label">Dinner</div></div></div>
+    <div class="block"><div class="time-col">9:15–10:45</div><div class="pill c-study"><div class="label">Sem revision — weak subjects</div></div></div>
+    <div class="block"><div class="time-col">10:45–11:30</div><div class="pill c-reflect"><div class="label">Daily review</div></div></div>
+  </div>
+</div>
+
+<!-- FRIDAY -->
+<div class="page" id="page-fri">
+  <div class="day-header">Friday — Week wrap up</div>
+  <div class="week-note">Classes: BPI-C (9:30-10:45) · MPB-A (10:55-12:10) · BDM-C (3:10-4:25)</div>
+  <div class="timeline" style="margin-top:1rem">
+    <div class="block"><div class="time-col">12am–7am</div><div class="pill c-sleep"><div class="label">Sleep</div></div></div>
+    <div class="block"><div class="time-col">7:00–8:00</div><div class="pill c-morning"><div class="label">Morning routine</div></div></div>
+    <div class="block"><div class="time-col">8:00–9:15</div><div class="pill c-mess"><div class="label">Breakfast</div></div></div>
+    <div class="block"><div class="time-col">9:30–10:45</div><div class="pill c-class"><div class="label">BPI-C — Amrutha (LT-H)</div></div></div>
+    <div class="block"><div class="time-col">10:55–12:10</div><div class="pill c-class"><div class="label">MPB-A — Shailendra (CR-3)</div></div></div>
+    <div class="block"><div class="time-col">12:20–1:35</div><div class="pill c-placement"><div class="label">FREE SLOT → Week ka case review</div></div></div>
+    <div class="block"><div class="time-col">1:45–2:15</div><div class="pill c-mess"><div class="label">Lunch</div></div></div>
+    <div class="block"><div class="time-col">2:15–3:00</div><div class="pill c-study"><div class="label">Weekly sem revision — consolidate</div></div></div>
+    <div class="block"><div class="time-col">3:10–4:25</div><div class="pill c-class"><div class="label">BDM-C (LT-J)</div></div></div>
+    <div class="block"><div class="time-col">4:25–5:10</div><div class="pill c-morning"><div class="label">Running</div></div></div>
+    <div class="block"><div class="time-col">5:10–6:10</div><div class="pill c-mess"><div class="label">Snacks</div></div></div>
+    <div class="block"><div class="time-col">6:10–8:00</div><div class="pill c-skill"><div class="label">Certification course — 2 modules</div></div></div>
+    <div class="block"><div class="time-col">8:00–9:15</div><div class="pill c-mess"><div class="label">Dinner</div></div></div>
+    <div class="block"><div class="time-col">9:15–10:30</div><div class="pill c-reflect"><div class="label">Weekly review — kya hua, kya nahi hua</div><div class="note">Honest audit — time waste track karo</div></div></div>
+    <div class="block"><div class="time-col">10:30–11:30</div><div class="pill c-break"><div class="label">Relax — movie / music / call home</div></div></div>
+  </div>
+</div>
+
+<!-- SATURDAY -->
+<div class="page" id="page-sat">
+  <div class="day-header">Saturday — Placement power day</div>
+  <div class="week-note">No classes — full focus on placement + skills</div>
+  <div class="timeline" style="margin-top:1rem">
+    <div class="block"><div class="time-col">12am–7:30</div><div class="pill c-sleep"><div class="label">Sleep (extra 30 min allowed)</div></div></div>
+    <div class="block"><div class="time-col">7:30–8:30</div><div class="pill c-morning"><div class="label">Morning routine + longer run</div><div class="note">Sabse important day — energize karo</div></div></div>
+    <div class="block"><div class="time-col">8:30–9:15</div><div class="pill c-mess"><div class="label">Breakfast</div></div></div>
+    <div class="block"><div class="time-col">9:15–11:15</div><div class="pill c-placement"><div class="label">Deep placement block 1</div><div class="note">Full case study — framework + solution</div></div></div>
+    <div class="block"><div class="time-col">11:15–11:30</div><div class="pill c-break"><div class="label">Break</div></div></div>
+    <div class="block"><div class="time-col">11:30–1:00</div><div class="pill c-skill"><div class="label">Excel / Data analysis practice</div><div class="note">Dashboard bana, real problem solve karo</div></div></div>
+    <div class="block"><div class="time-col">1:00–2:00</div><div class="pill c-mess"><div class="label">Lunch + proper rest</div></div></div>
+    <div class="block"><div class="time-col">2:00–4:00</div><div class="pill c-placement"><div class="label">Deep placement block 2</div><div class="note">Mock PI — record karo + self review</div></div></div>
+    <div class="block"><div class="time-col">4:00–4:30</div><div class="pill c-break"><div class="label">Break / walk</div></div></div>
+    <div class="block"><div class="time-col">4:30–6:00</div><div class="pill c-skill"><div class="label">Certification — 2-3 modules</div></div></div>
+    <div class="block"><div class="time-col">6:00–6:30</div><div class="pill c-mess"><div class="label">Snacks</div></div></div>
+    <div class="block"><div class="time-col">6:30–8:00</div><div class="pill c-study"><div class="label">Sem revision — all 7 subjects sweep</div></div></div>
+    <div class="block"><div class="time-col">8:00–9:15</div><div class="pill c-mess"><div class="label">Dinner</div></div></div>
+    <div class="block"><div class="time-col">9:15–11:00</div><div class="pill c-placement"><div class="label">GD practice with batch</div></div></div>
+    <div class="block"><div class="time-col">11:00–12:00</div><div class="pill c-reflect"><div class="label">Wind down + Sunday plan</div></div></div>
+  </div>
+</div>
+
+<!-- SUNDAY -->
+<div class="page" id="page-sun">
+  <div class="day-header">Sunday — Recharge + light prep</div>
+  <div class="week-note">60% productive, 40% rest — burnout avoid karo</div>
+  <div class="timeline" style="margin-top:1rem">
+    <div class="block"><div class="time-col">12am–8am</div><div class="pill c-sleep"><div class="label">Sleep — full 8 hours</div></div></div>
+    <div class="block"><div class="time-col">8:00–9:00</div><div class="pill c-morning"><div class="label">Morning routine + longer walk</div></div></div>
+    <div class="block"><div class="time-col">9:00–10:00</div><div class="pill c-mess"><div class="label">Breakfast — slow morning</div></div></div>
+    <div class="block"><div class="time-col">10:00–12:00</div><div class="pill c-study"><div class="label">Weekly sem revision — pending topics</div></div></div>
+    <div class="block"><div class="time-col">12:00–2:00</div><div class="pill c-break"><div class="label">Free time — call home, relax, socialize</div></div></div>
+    <div class="block"><div class="time-col">2:00–3:30</div><div class="pill c-mess"><div class="label">Lunch + rest</div></div></div>
+    <div class="block"><div class="time-col">3:30–5:00</div><div class="pill c-placement"><div class="label">Next week planning + company research</div></div></div>
+    <div class="block"><div class="time-col">5:00–6:00</div><div class="pill c-morning"><div class="label">Running / sports</div></div></div>
+    <div class="block"><div class="time-col">6:00–6:30</div><div class="pill c-mess"><div class="label">Snacks</div></div></div>
+    <div class="block"><div class="time-col">6:30–8:00</div><div class="pill c-skill"><div class="label">Certification module</div></div></div>
+    <div class="block"><div class="time-col">8:00–9:15</div><div class="pill c-mess"><div class="label">Dinner</div></div></div>
+    <div class="block"><div class="time-col">9:15–10:30</div><div class="pill c-reflect"><div class="label">Next week full plan — Sunday planning ritual</div><div class="note">Next week ke sare blocks fill karo</div></div></div>
+    <div class="block"><div class="time-col">10:30–12:00</div><div class="pill c-sleep"><div class="label">Sleep on time — Monday set hai</div></div></div>
+  </div>
+</div>
+
+<!-- RULES -->
+<div class="page" id="page-rules">
+  <div class="section-title">Non-negotiable rules</div>
+  <div class="tip-box"><strong>Rule 1 — 7am alarm har roz, koi excuse nahi</strong><br>Sleep time gradually shift hoga, but wake time fixed hai. Yahi sleep cycle reset karega.</div>
+  <div class="tip-box"><strong>Rule 2 — Phone free morning (7-8am)</strong><br>Pehla ghanta phone nahi. Iss ek habit se din 2x productive ho jaata hai.</div>
+  <div class="tip-box"><strong>Rule 3 — Mess ka time = no-screen time</strong><br>Khana khate waqt screen band. Dimag rest karta hai, baad mein better focus milta hai.</div>
+  <div class="tip-box"><strong>Rule 4 — Time waste tracker (daily 5 min)</strong><br>Raat ko likhna hai — "Aaj kitna time waste hua aur kahan?" Reels / YouTube / random chat.</div>
+  <div class="tip-box"><strong>Rule 5 — 1 case per week minimum</strong><br>Marketing ya Ops ka ek full structured case — situation, problem, solution, learnings.</div>
+  <div class="tip-box"><strong>Rule 6 — Certification progress visible rakhna</strong><br>Ek tracker banao — modules completed vs pending. Visibility = motivation.</div>
+  <div class="tip-box"><strong>Rule 7 — Sunday planning ritual skip mat karna</strong><br>Agar Sunday ka plan nahi bana to Monday chaotic hoga. 45 min invest karo.</div>
+
+  <div class="section-title">Time waste danger zones</div>
+  <div class="tip-box" style="border-left:3px solid var(--border-danger);background:var(--bg-danger);color:var(--text-danger)">
+    <strong>Ye 4 cheezein tujhe sabse zyada drain kar rahi hain:</strong><br><br>
+    1. <strong>Late night reels/YouTube</strong> — 11pm ke baad screen sleep quality kill karta hai<br>
+    2. <strong>Unplanned free slots</strong> (like 10:45-12:20 on Mon/Tue) — khali time = scroll time<br>
+    3. <strong>Lunch ke baad nap</strong> — 20 min se zyada nahi, warna whole afternoon waste<br>
+    4. <strong>WhatsApp group chats</strong> during study blocks — phone dusre kamre mein rakhna
+  </div>
+</div>
+
+</div>
+
+<script>
+function show(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  event.target.classList.add('active');
+}
+</script>
